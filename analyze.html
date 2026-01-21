@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>분석</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand__title">분석 페이지</div>
+          <div class="brand__subtitle">설문 결과 시각화 및 업로드 이미지 앨범</div>
+        </div>
+        <div class="auth">
+          <div id="userBadge" class="user-badge hidden" aria-live="polite"></div>
+          <a class="btn btn-ghost" href="/index.html">메인으로</a>
+          <button id="logoutBtn" class="btn btn-ghost">로그아웃</button>
+        </div>
+      </header>
+
+      <main class="card">
+        <h1 class="card__title">설문 결과</h1>
+        <p class="card__desc">
+          문항별 평균과 리커트 분포를 확인할 수 있습니다.
+        </p>
+
+        <div class="panel">
+          <div class="panel__row">
+            <div class="stat">
+              <div class="stat__label">응답 수</div>
+              <div id="surveyCount" class="stat__value">-</div>
+            </div>
+
+            <div class="field" style="min-width: 260px;">
+              <label class="label" for="questionSelect">분포 확인 문항</label>
+              <select id="questionSelect" class="input"></select>
+            </div>
+          </div>
+
+          <div class="charts">
+            <div class="chart-card">
+              <div class="chart-title">문항별 평균 (1~5)</div>
+              <canvas id="avgChart" width="900" height="320"></canvas>
+              <div class="muted" style="font-size:12px; margin-top:8px;">
+                값이 높을수록 긍정적(단, 불안 문항은 문항 텍스트 참고).
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-title">선택 문항 리커트 분포</div>
+              <canvas id="distChart" width="900" height="320"></canvas>
+              <div id="distNote" class="muted" style="font-size:12px; margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div id="status" class="status" aria-live="polite"></div>
+        </div>
+
+        <hr class="sep" />
+
+        <h2 class="card__title" style="font-size:16px;">업로드 이미지 앨범</h2>
+        <p class="card__desc">
+          최근 업로드 순으로 표시됩니다.
+        </p>
+
+        <div id="imageCount" class="muted" style="font-size:12px; margin-bottom:10px;"></div>
+        <div id="album" class="album"></div>
+      </main>
+
+      <footer class="footer">
+        <span class="muted">데이터 출처: Firestore(surveys/images) + Storage(downloadURL)</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/analyzeMain.js"></script>
+  </body>
+</html>

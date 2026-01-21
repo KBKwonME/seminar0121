@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survey Web App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand__title">Survey Web App</div>
+          <div class="brand__subtitle">로그인 후 설문/이미지 업로드/분석 기능을 사용할 수 있습니다.</div>
+        </div>
+        <div class="auth">
+          <div id="userBadge" class="user-badge hidden" aria-live="polite"></div>
+          <button id="loginBtn" class="btn btn-primary">Google로 로그인</button>
+          <button id="logoutBtn" class="btn btn-ghost hidden">로그아웃</button>
+        </div>
+      </header>
+
+      <main class="card">
+        <h1 class="card__title">메인 메뉴</h1>
+        <p class="card__desc">
+          아래 기능은 로그인 이후 활성화됩니다.
+        </p>
+
+        <div class="grid">
+          <a id="goSurvey" class="btn btn-link disabled" href="./survey.html" aria-disabled="true">
+            설문조사 시작
+          </a>
+
+          <a id="goImage" class="btn btn-link disabled" href="./image.html" aria-disabled="true">
+            이미지 업로드
+          </a>
+
+          <a id="goAnalyze" class="btn btn-link disabled" href="./analyze.html" aria-disabled="true">
+            분석 페이지
+          </a>
+        </div>
+
+        <div id="status" class="status" aria-live="polite"></div>
+      </main>
+
+      <footer class="footer">
+        <span class="muted">Firebase Auth (Google) 기반</span>
+      </footer>
+    </div>
+
+    <!-- indexMain.js는 module로 로드 -->
+    <script type="module" src="./src/indexMain.js"></script>
+  </body>
+</html>

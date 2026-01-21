@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>이미지 업로드</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand__title">이미지 업로드</div>
+          <div class="brand__subtitle">문항 정보와 이미지를 등록하고 목록/삭제를 관리합니다.</div>
+        </div>
+        <div class="auth">
+          <div id="userBadge" class="user-badge hidden" aria-live="polite"></div>
+          <a class="btn btn-ghost" href="/index.html">메인으로</a>
+          <button id="logoutBtn" class="btn btn-ghost">로그아웃</button>
+        </div>
+      </header>
+
+      <main class="card">
+        <h1 class="card__title">이미지 등록</h1>
+        <p class="card__desc">
+          문항 ID / 학년 / 영역을 입력하고 이미지를 선택한 뒤 업로드하세요.
+        </p>
+
+        <form id="uploadForm" class="form">
+          <div class="field">
+            <label class="label" for="itemId">문항 ID</label>
+            <input
+              id="itemId"
+              class="input"
+              type="text"
+              placeholder="예: A01, Q-12 등"
+              maxlength="40"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label class="label" for="grade">대상 학년</label>
+            <select id="grade" class="input" required>
+              <option value="" selected disabled>선택</option>
+              <option value="1">고1</option>
+              <option value="2">고2</option>
+              <option value="3">고3</option>
+              <option value="other">기타/미기재</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="domain">영역</label>
+            <select id="domain" class="input" required>
+              <option value="" selected disabled>선택</option>
+              <option value="cognitive">인지</option>
+              <option value="affective">정의적</option>
+              <option value="psychomotor">심동</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="imageFile">이미지 첨부</label>
+            <input
+              id="imageFile"
+              class="input"
+              type="file"
+              accept="image/*"
+              required
+            />
+            <div class="muted" style="font-size: 12px;">
+              지원: image/* (jpeg, png, webp 등). 용량이 큰 경우 업로드 시간이 길 수 있습니다.
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="uploadBtn" class="btn btn-primary" type="submit">
+              업로드
+            </button>
+            <button id="resetBtn" class="btn btn-ghost" type="button">
+              초기화
+            </button>
+          </div>
+
+          <div id="status" class="status" aria-live="polite"></div>
+        </form>
+
+        <hr class="sep" />
+
+        <h2 class="card__title" style="font-size:16px;">업로드된 이미지 목록</h2>
+        <p class="card__desc">최근 업로드 순으로 표시됩니다.</p>
+
+        <div id="list" class="list"></div>
+      </main>
+
+      <footer class="footer">
+        <span class="muted">이미지는 Firebase Storage, 메타데이터는 Firestore에 저장됩니다.</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/imageMain.js"></script>
+  </body>
+</html>
